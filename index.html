@@ -65,7 +65,6 @@
         const savedPath = sessionStorage.getItem('spa_redirect_path');
         if (savedPath && savedPath !== '/') {
           sessionStorage.removeItem('spa_redirect_path');
-          // Let React Router handle the navigation
           window.history.replaceState(null, '', savedPath);
         }
       })();

@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NewTIFI - Loading...</title>
     <script>
-      // Immediate redirect to index.html for SPA routing
       (function() {
-        const currentPath = window.location.pathname + window.location.search;
-        if (currentPath !== '/') {
-          // Store the original path for React Router
-          sessionStorage.setItem('spa_redirect_path', currentPath);
+        var base = "/newtifi-web-builder-phase-two";
+        var full = window.location.pathname + window.location.search;
+        var relative = full;
+        if (base && full.indexOf(base) === 0) {
+          relative = full.slice(base.length) || '/';
         }
-        // Redirect to index.html
-        window.location.replace('/');
+        if (relative !== '/') {
+          sessionStorage.setItem('spa_redirect_path', relative);
+        }
+        window.location.replace((base || '') + '/');
       })();
     </script>
   </head>
